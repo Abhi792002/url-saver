@@ -1,0 +1,124 @@
+body {
+    font-family: "Segoe UI", sans-serif;
+    width: 340px;
+    padding: 15px;
+    background: #f7f9fc;
+  }
+  
+  h2 {
+    text-align: center;
+    color: #333;
+  }
+  
+  input {
+    width: 100%;
+    padding: 6px 8px;
+    margin: 6px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  button {
+    padding: 6px 10px;
+    margin: 6px 0;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #0056b3;
+  }
+  
+  .folder {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  .link-input {
+    width: 48%;
+    display: inline-block;
+    margin-right: 4%;
+  }
+  
+  .link-add-btn {
+    width: 100%;
+    margin-top: 6px;
+  }
+  
+  .link-delete-btn {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .link-list {
+    margin-top: 10px;
+  }
+  
+  .link {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .link-label {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+    word-break: break-word;
+    white-space: normal;
+  }
+  
+  .link-actions {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .icon-btn {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  
+  .icon-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  
+  .new-folder {
+    display: flex;
+    gap: 5px;
+  }
+  
+  .button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .button-group button {
+    flex: 1;
+    padding: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    color: white;
+    border: 1px solid #ccc;
+    background-color: #007bff;
+    transition: background-color 0.3s;
+  }
+  
+  .button-group button:hover {
+    background-color: #0056b3;
+  }
