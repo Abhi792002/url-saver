@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>URL Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <h2>📁 URL Folders</h2>
+
+    <div class="new-folder">
+      <input id="folderName" placeholder="New Folder Name" />
+      <button id="addFolderBtn">Add Folder</button>
+    </div>
+
+    <div id="folders" class="folder-header">
+        <h2>${folder}</h2>
+        <img src="icons/delete.png" class="icon-btn folder-delete" title="Delete folder" data-folder="${folder}" />
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "URL Folder Manager",
+    "description": "Store URLs in folders with quick actions",
+    "version": "1.0",
+    "permissions": [
+      "storage",
+      "tabs"
+    ],
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": "icons/open16.png"
+    },
+    "background": {
+      "service_worker": "background.js"
+    },
+    "host_permissions": [
+    "<all_urls>"
+    ],
+    "icons": {
+      "16": "icons/open16.png",
+      "48": "icons/open48.png",
+      "128": "icons/open128.png"
+    }
+  }
+  
