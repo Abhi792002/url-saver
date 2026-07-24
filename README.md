@@ -1,8 +1,13 @@
-# URL Saver
+# URL Saver + JSON Viewer
 
-A lightweight, intuitive Chrome extension to save, organize, and quickly open URLs grouped by folders — right from your browser toolbar.
+A lightweight, intuitive Chrome extension that packs **two developer utilities** into one popup:
 
-## ✨ Features
+1. 📁 **URL Saver** — save, organize, and quickly open URLs grouped by folders.
+2. `{ }` **JSON Viewer** — paste raw or stringified JSON and explore it in a searchable, collapsible tree.
+
+Switch between them with a single click via the top tab bar.
+
+## ✨ URL Saver Features
 
 - 🚀 **One-Click Save Current Tab** — no more copy-pasting URLs. Just click the extension, hit "Save Current Tab", pick a folder, and you're done.
 - 🔍 **Instant Search** — quickly filter across all folders and links by name or URL, with match highlighting.
@@ -13,6 +18,18 @@ A lightweight, intuitive Chrome extension to save, organize, and quickly open UR
 - 💬 **Toast notifications** — subtle feedback for every action ("Saved to Work", "Link deleted", etc.).
 - ⌨️ **Keyboard shortcuts** — press **Enter** to add folders / save links, **Esc** to close dialogs or clear search.
 - 💾 **Persistent storage** — uses Chrome's `storage` API, tied to your browser profile.
+
+## 🧩 JSON Viewer Features
+
+- 📥 **Accepts anything** — paste raw JSON *or* stringified JSON (with escaped quotes like `"{\"a\":1}"`). Multi-level stringified JSON is auto un-escaped (up to 3 levels).
+- 🌲 **Collapsible tree view** — click any object/array to fold it. Collapsed nodes show a count preview (`▸ { 5 keys }` / `▸ [ 12 items ]`).
+- 🎨 **Syntax highlighting** — keys, strings, numbers, booleans and nulls are color-coded.
+- 🔍 **Search keys & values** — instant match highlighting with `current/total` counter and **↑ ↓** buttons (or **Enter / Shift+Enter**) to jump between matches. Ancestor nodes auto-expand so every hit is visible.
+- 🧰 **Toolbar** — **Format** (pretty-print), **Minify**, **Copy** (formatted JSON), **Clear**.
+- 🔃 **Expand All / Collapse All** — one click.
+- ⧉ **Copy any value** — hover any leaf node to reveal a copy button.
+- ✅ **Live validation** — a status bar shows `Valid JSON • object with 4 keys • 12 total` or a precise error message.
+- 💾 **Remembers your input** — the last pasted JSON and last active tab are restored when you reopen the popup.
 
 ## 📸 Screens
 
@@ -51,6 +68,18 @@ Type in the search bar — folders and links filter in real time. Matches are hi
 - Click a folder header to expand/collapse.
 - Hover a link to reveal actions: 🌐 open, 🕵️ incognito, ⧉ copy URL, 🗑 delete.
 - Click a link row anywhere (except icons) to open it in a new tab.
+
+### JSON Viewer
+1. Click the **`{ }` JSON Viewer** tab at the top.
+2. Paste any JSON — raw (`{"a":1}`) or stringified (`"{\"a\":1}"`) — the parser auto-detects and un-escapes as needed.
+3. Explore the tree:
+   - Click any object/array row to collapse or expand it.
+   - Use **＋ Expand all** / **− Collapse all** for the whole tree.
+   - Hover any value to reveal a **⧉ Copy value** button.
+4. Use the search bar to find keys or values. Press **Enter** for next match, **Shift+Enter** for previous, or use the **↑ ↓** buttons.
+5. Use the toolbar to **Format**, **Minify**, **Copy**, or **Clear** the JSON.
+
+Your last input and active tab are remembered when you reopen the popup.
 
 ## 🗂️ Project Structure
 

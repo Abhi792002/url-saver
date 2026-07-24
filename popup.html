@@ -8,59 +8,118 @@
 <body>
   <div id="app">
     <header class="app-header">
-      <h1>📁 URL Saver</h1>
+      <h1 id="appTitle">📁 URL Saver</h1>
     </header>
 
-    <!-- Save Current Tab -->
-    <section class="quick-save card">
-      <button id="saveCurrentBtn" class="btn btn-primary btn-block">
-        <span class="btn-icon">＋</span> Save Current Tab
+    <!-- Tab switcher -->
+    <div class="tabs" role="tablist">
+      <button id="tabUrlsBtn" class="tab-btn active" role="tab" data-tab="urls">
+        <span class="tab-icon">📁</span> URL Saver
       </button>
+      <button id="tabJsonBtn" class="tab-btn" role="tab" data-tab="json">
+        <span class="tab-icon">{ }</span> JSON Viewer
+      </button>
+    </div>
 
-      <div id="saveForm" class="save-form hidden">
-        <div class="save-preview">
-          <img id="savePreviewFavicon" class="favicon" alt="" />
-          <div class="save-preview-meta">
-            <input id="saveLabel" class="input" placeholder="Label" />
-            <div id="saveUrl" class="save-url" title=""></div>
+    <!-- ============ URL SAVER TAB ============ -->
+    <div id="tab-urls" class="tab-panel">
+      <!-- Save Current Tab -->
+      <section class="quick-save card">
+        <button id="saveCurrentBtn" class="btn btn-primary btn-block">
+          <span class="btn-icon">＋</span> Save Current Tab
+        </button>
+
+        <div id="saveForm" class="save-form hidden">
+          <div class="save-preview">
+            <img id="savePreviewFavicon" class="favicon" alt="" />
+            <div class="save-preview-meta">
+              <input id="saveLabel" class="input" placeholder="Label" />
+              <div id="saveUrl" class="save-url" title=""></div>
+            </div>
+          </div>
+
+          <div class="save-folder-row">
+            <select id="saveFolderSelect" class="input"></select>
+            <input id="saveNewFolder" class="input hidden" placeholder="New folder name" />
+          </div>
+
+          <div class="button-group">
+            <button id="saveConfirmBtn" class="btn btn-primary">Save</button>
+            <button id="saveCancelBtn" class="btn btn-secondary">Cancel</button>
           </div>
         </div>
+      </section>
 
-        <div class="save-folder-row">
-          <select id="saveFolderSelect" class="input"></select>
-          <input id="saveNewFolder" class="input hidden" placeholder="New folder name" />
+      <!-- Search -->
+      <section class="search-section">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="input search-input" placeholder="Search folders and links..." />
+          <button id="clearSearchBtn" class="clear-search hidden" title="Clear">✕</button>
         </div>
+      </section>
 
-        <div class="button-group">
-          <button id="saveConfirmBtn" class="btn btn-primary">Save</button>
-          <button id="saveCancelBtn" class="btn btn-secondary">Cancel</button>
+      <!-- Create Folder -->
+      <section class="new-folder card">
+        <input id="folderName" class="input" placeholder="New folder name" />
+        <button id="addFolderBtn" class="btn btn-primary">Add</button>
+      </section>
+
+      <!-- Folders list -->
+      <div id="folders"></div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">📂</div>
+        <p>No folders yet</p>
+        <span>Create your first folder to start saving URLs</span>
+      </div>
+    </div>
+
+    <!-- ============ JSON VIEWER TAB ============ -->
+    <div id="tab-json" class="tab-panel hidden">
+      <section class="card json-input-card">
+        <textarea
+          id="jsonInput"
+          class="input json-input"
+          placeholder='Paste JSON or stringified JSON here...&#10;e.g. {"user":"Abhi","age":25}&#10;or "{\"user\":\"Abhi\"}"'
+          spellcheck="false"
+        ></textarea>
+        <div class="json-toolbar">
+          <button id="jsonFormatBtn" class="btn btn-primary">Format</button>
+          <button id="jsonMinifyBtn" class="btn btn-secondary">Minify</button>
+          <button id="jsonCopyBtn" class="btn btn-secondary">Copy</button>
+          <button id="jsonClearBtn" class="btn btn-secondary">Clear</button>
         </div>
+        <div id="jsonStatus" class="json-status">Waiting for input…</div>
+      </section>
+
+      <!-- Tree search -->
+      <section class="search-section json-search-section hidden" id="jsonSearchSection">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input id="jsonSearchInput" class="input search-input" placeholder="Search keys or values..." />
+          <span id="jsonSearchCount" class="json-search-count"></span>
+          <button id="jsonSearchPrev" class="json-nav-btn" title="Previous match (Shift+Enter)">↑</button>
+          <button id="jsonSearchNext" class="json-nav-btn" title="Next match (Enter)">↓</button>
+          <button id="jsonSearchClear" class="clear-search hidden" title="Clear">✕</button>
+        </div>
+        <div class="json-tree-toolbar">
+          <button id="jsonExpandAllBtn" class="mini-btn">＋ Expand all</button>
+          <button id="jsonCollapseAllBtn" class="mini-btn">− Collapse all</button>
+        </div>
+      </section>
+
+      <!-- Tree output -->
+      <section id="jsonTreeCard" class="card json-tree-card hidden">
+        <div id="jsonTree" class="json-tree"></div>
+      </section>
+
+      <div id="jsonEmptyState" class="empty-state">
+        <div class="empty-icon">{ }</div>
+        <p>Paste JSON to explore</p>
+        <span>Supports raw or stringified JSON</span>
       </div>
-    </section>
-
-    <!-- Search -->
-    <section class="search-section">
-      <div class="search-wrapper">
-        <span class="search-icon">🔍</span>
-        <input id="searchInput" class="input search-input" placeholder="Search folders and links..." />
-        <button id="clearSearchBtn" class="clear-search hidden" title="Clear">✕</button>
-      </div>
-    </section>
-
-    <!-- Create Folder -->
-    <section class="new-folder card">
-      <input id="folderName" class="input" placeholder="New folder name" />
-      <button id="addFolderBtn" class="btn btn-primary">Add</button>
-    </section>
-
-    <!-- Folders list -->
-    <div id="folders"></div>
-
-    <!-- Empty state -->
-    <div id="emptyState" class="empty-state hidden">
-      <div class="empty-icon">📂</div>
-      <p>No folders yet</p>
-      <span>Create your first folder to start saving URLs</span>
     </div>
 
     <!-- Toast -->
