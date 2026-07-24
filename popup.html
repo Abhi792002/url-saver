@@ -2,21 +2,79 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>URL Manager</title>
+  <title>URL Saver</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="app">
-    <h2>📁 URL Folders</h2>
+    <header class="app-header">
+      <h1>📁 URL Saver</h1>
+    </header>
 
-    <div class="new-folder">
-      <input id="folderName" placeholder="New Folder Name" />
-      <button id="addFolderBtn">Add Folder</button>
+    <!-- Save Current Tab -->
+    <section class="quick-save card">
+      <button id="saveCurrentBtn" class="btn btn-primary btn-block">
+        <span class="btn-icon">＋</span> Save Current Tab
+      </button>
+
+      <div id="saveForm" class="save-form hidden">
+        <div class="save-preview">
+          <img id="savePreviewFavicon" class="favicon" alt="" />
+          <div class="save-preview-meta">
+            <input id="saveLabel" class="input" placeholder="Label" />
+            <div id="saveUrl" class="save-url" title=""></div>
+          </div>
+        </div>
+
+        <div class="save-folder-row">
+          <select id="saveFolderSelect" class="input"></select>
+          <input id="saveNewFolder" class="input hidden" placeholder="New folder name" />
+        </div>
+
+        <div class="button-group">
+          <button id="saveConfirmBtn" class="btn btn-primary">Save</button>
+          <button id="saveCancelBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <section class="search-section">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" class="input search-input" placeholder="Search folders and links..." />
+        <button id="clearSearchBtn" class="clear-search hidden" title="Clear">✕</button>
+      </div>
+    </section>
+
+    <!-- Create Folder -->
+    <section class="new-folder card">
+      <input id="folderName" class="input" placeholder="New folder name" />
+      <button id="addFolderBtn" class="btn btn-primary">Add</button>
+    </section>
+
+    <!-- Folders list -->
+    <div id="folders"></div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">📂</div>
+      <p>No folders yet</p>
+      <span>Create your first folder to start saving URLs</span>
     </div>
 
-    <div id="folders" class="folder-header">
-        <h2>${folder}</h2>
-        <img src="icons/delete.png" class="icon-btn folder-delete" title="Delete folder" data-folder="${folder}" />
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Confirm dialog -->
+    <div id="confirmOverlay" class="overlay hidden">
+      <div class="confirm-dialog">
+        <p id="confirmMessage">Are you sure?</p>
+        <div class="button-group">
+          <button id="confirmYes" class="btn btn-danger">Delete</button>
+          <button id="confirmNo" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
     </div>
   </div>
 
