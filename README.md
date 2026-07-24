@@ -38,17 +38,66 @@ Switch between them with a single click via the top tab bar.
 - **Search** — type to filter; matches are highlighted in yellow
 - **Delete** — subtle in-app confirm dialog (no more `alert()`)
 
-## 🔧 Installation (Load Unpacked)
+## 🔧 Installation (Load Unpacked in Chrome)
 
-1. Clone this repository:
+Since this extension isn't published on the Chrome Web Store yet, you'll install it as an "unpacked extension" using Chrome's developer mode. Takes ~2 minutes.
+
+### Prerequisites
+- **Google Chrome** (or any Chromium-based browser: Brave, Edge, Arc, etc.)
+- **Git** installed on your machine — [download here](https://git-scm.com/downloads) *(optional — you can also download the ZIP)*
+
+### Step-by-step
+
+1. **Clone the repository** into any folder on your machine:
    ```bash
    git clone https://github.com/Abhi792002/url-saver.git
    ```
-2. Open Chrome and go to `chrome://extensions/`
-3. Enable **Developer mode** (top-right toggle)
-4. Click **Load unpacked**
-5. Select the cloned `url-saver` folder
-6. Pin the extension icon to your toolbar — you're ready to save URLs!
+   > 💡 No Git? On the GitHub page click **Code ▾ → Download ZIP**, then extract it.
+
+2. **Note the folder path** — you'll need it in step 5. Example:
+   ```
+   /Users/you/Desktop/url-saver
+   ```
+   The folder must directly contain **`manifest.json`** — that's the file Chrome looks for.
+
+3. **Open Chrome's extensions page.** In a new tab, paste this URL and press Enter:
+   ```
+   chrome://extensions/
+   ```
+
+4. **Enable Developer mode.** Flip the toggle in the top-right of the page. Three new buttons will appear: **Load unpacked**, **Pack extension**, **Update**.
+
+5. **Click "Load unpacked"** and select the folder from step 2 (the folder that *contains* `manifest.json`, not a parent folder).
+
+6. A new card labeled **URL Saver** will appear. Make sure its toggle is **On**.
+
+7. **Pin it to the toolbar** for one-click access:
+   - Click the puzzle-piece icon 🧩 in Chrome's toolbar
+   - Find **URL Saver** in the list
+   - Click the pin icon 📌 next to it
+
+8. Click the pinned icon — the popup opens with two tabs: **📁 URL Saver** and **`{ }` JSON Viewer**. 🎉
+
+### 🔄 Updating to a newer version
+
+When new commits are pushed to the repo:
+
+```bash
+cd url-saver
+git pull
+```
+
+Then go back to `chrome://extensions/` and click the **↻ reload** icon on the *URL Saver* card (or click **Update** at the top of the page). No re-install needed.
+
+### 🧯 Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| *"Manifest file is missing or unreadable"* | You selected the wrong folder. Pick the one that directly contains `manifest.json`. |
+| Popup shows a blank screen | Right-click the extension icon → **Inspect popup** → open the Console tab and check for errors. |
+| Icon not visible in the toolbar | Click the 🧩 puzzle-piece icon and pin *URL Saver*. |
+| Data disappears in Incognito | `chrome.storage.local` is tied to your Chrome profile. Enable **"Allow in Incognito"** on the extension's card if you want to use it there. |
+| Extension broke after `git pull` | Click **↻ reload** on the extension card in `chrome://extensions/`. |
 
 ## 📖 Usage
 
